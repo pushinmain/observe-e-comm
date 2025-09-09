@@ -1,0 +1,28 @@
+entryPoints:
+  web:
+    address: ":80"
+
+api:
+  insecure: true  # For dev; disable in prod
+  dashboard: true
+
+providers:
+  docker:
+    exposedByDefault: false  # Only enable via labels
+    endpoint: "unix:///var/run/docker.sock"
+    network: "ecom-network"
+  file:
+    directory: "/etc/traefik/dynamic"  # For optional dynamic middleware
+    watch: true
+
+metrics:
+  prometheus:
+    addEntryPointsLabels: true
+    addServicesLabels: true
+    entryPoint: web
+
+tracing:
+  jaeger:
+    samplingServerURL: "http://jaeger-agent:5775/sampling"
+    samplingType: "const"
+    samplingParam: 1.0

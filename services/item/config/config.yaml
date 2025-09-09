@@ -1,0 +1,9 @@
+app: 
+  name: "item-service"
+  http:
+    port: 8081
+    timeout: 1h
+  db: 
+    url: postgresql://postgres:postgres@localhost:5433/items?sslmode=disable
+    user: "postgres" 
+    password: "postgres"

@@ -1,0 +1,12 @@
+app: 
+  name: "auth-service"
+  token_ttl: 1h
+  http:
+    port: 8080
+    timeout: 1h
+  db: 
+    url: postgresql://postgres:postgres@localhost:5432/users?sslmode=disable
+    user: "postgres" 
+    password: "postgres" 
+  cache: 
+    port: 6379
